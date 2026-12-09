@@ -40,7 +40,7 @@ Click a folder (or hover over it) on your Windows desktop and a Windows 11-style
 ## 🚀 Getting started
 
 1. Download **`FolderPeek.exe`** from the [latest release](https://github.com/DingyS8/FolderPeek/releases/latest). It's one self-contained file, so you don't need to install .NET.
-2. Run it. A folder icon appears in the system tray.
+2. Run it. A folder icon appears in the system tray, and from now on FolderPeek starts with Windows. You can turn that off in the tray menu.
 3. Click any folder on your desktop. That's it.
 
 > [!NOTE]
@@ -65,7 +65,7 @@ Right-click the tray icon to:
 - **pause** (or double-click the icon)
 - choose the trigger: *click*, *hover* or *both*
 - set the hover delay (0.5–3 s)
-- **start with Windows**
+- turn **start with Windows** on or off (it's on by default)
 - open the logs folder
 
 Settings live in `%APPDATA%\FolderPeek\settings.json`.

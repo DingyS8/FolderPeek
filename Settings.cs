@@ -19,6 +19,11 @@ internal sealed class AppSettings
 
     public int HoverDelayMs { get; set; } = 1500;
     public bool Paused { get; set; }
+    /// <summary>
+    /// Fonte da verdade do "Iniciar com o Windows" (ligado por padrão). A chave Run é
+    /// reaplicada a cada inicialização, então volta sozinha se sumir ou se o exe mudar de lugar.
+    /// </summary>
+    public bool StartWithWindows { get; set; } = true;
     public int MaxItems { get; set; } = 500;
     public bool WelcomeShown { get; set; }
 
@@ -79,14 +84,21 @@ internal static class StartupRegistration
         else key.DeleteValue(ValueName, throwOnMissingValue: false);
     }
 
-    /// <summary>Se o exe mudou de lugar, atualiza o caminho registrado.</summary>
-    public static void RefreshPathIfEnabled()
+    /// <summary>
+    /// Deixa o registro igual à configuração: cria/atualiza o caminho do exe atual, ou remove.
+    /// (Se o usuário desligar pelo Gerenciador de Tarefas, o Windows guarda isso à parte e respeita.)
+    /// </summary>
+    public static void Apply(bool enabled)
     {
         try
         {
-            var cur = Current;
-            if (cur != null && !string.Equals(cur, Command, StringComparison.OrdinalIgnoreCase)) Set(true);
+            if (!enabled) { if (Current != null) Set(false); return; }
+            if (!string.Equals(Current, Command, StringComparison.OrdinalIgnoreCase))
+            {
+                Set(true);
+                Log.Write($"iniciar com o Windows: registrado {Command}");
+            }
         }
-        catch (Exception ex) { Log.Write($"startup refresh: {ex.Message}"); }
+        catch (Exception ex) { Log.Write($"startup: {ex.Message}"); }
     }
 }

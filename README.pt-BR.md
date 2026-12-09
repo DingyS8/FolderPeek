@@ -39,7 +39,7 @@ Clique numa pasta (ou pare o mouse em cima dela) e aparece um popup no estilo Wi
 ## 🚀 Como usar
 
 1. Baixe o **`FolderPeek.exe`** da [última release](https://github.com/DingyS8/FolderPeek/releases/latest). É um arquivo único autocontido, então não precisa instalar o .NET.
-2. Execute. Aparece um ícone de pasta na bandeja.
+2. Execute. Aparece um ícone de pasta na bandeja, e a partir daí o FolderPeek abre junto com o Windows. Dá para desligar isso no menu da bandeja.
 3. Clique numa pasta da Área de Trabalho. Pronto.
 
 > [!NOTE]
@@ -60,7 +60,7 @@ Pelo menu da **bandeja** (botão direito) você pode:
 - pausar (ou dar clique duplo no ícone)
 - escolher o gatilho: clique, hover ou os dois
 - ajustar o tempo de hover (0,5–3 s)
-- marcar para **iniciar com o Windows**
+- ligar ou desligar o **iniciar com o Windows** (vem ligado)
 - abrir a pasta de logs
 
 As configurações ficam em `%APPDATA%\FolderPeek\settings.json`.

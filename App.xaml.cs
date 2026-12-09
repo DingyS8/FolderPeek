@@ -60,7 +60,8 @@ public partial class App : Application
         System.Windows.Forms.Application.EnableVisualStyles();
 
         _settings = AppSettings.Load();
-        StartupRegistration.RefreshPathIfEnabled();
+        StartupRegistration.Apply(_settings.StartWithWindows);
+        _settings.Save(); // grava StartWithWindows em configs antigas, que não tinham o campo
 
         _preview = new PreviewWindow { MaxItems = _settings.MaxItems };
         _monitor = new HoverMonitor(_preview, _settings);

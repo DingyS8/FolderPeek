@@ -79,7 +79,8 @@ internal sealed class TrayIcon : IDisposable
     public void ShowWelcome() =>
         _icon.ShowBalloonTip(5000, "FolderPeek está rodando",
             "Clique uma vez numa pasta da Área de Trabalho (ou pare o mouse em cima) para espiar o conteúdo. " +
-            "Clique duplo neste ícone pausa/retoma.", Forms.ToolTipIcon.Info);
+            "Ele abre junto com o Windows (dá para desligar aqui no menu). Clique duplo neste ícone pausa/retoma.",
+            Forms.ToolTipIcon.Info);
 
     private void TogglePause()
     {
@@ -90,9 +91,10 @@ internal sealed class TrayIcon : IDisposable
 
     private void ToggleStartup()
     {
-        try { StartupRegistration.Set(!StartupRegistration.IsEnabled); }
-        catch (Exception ex) { Log.Write($"startup: {ex.Message}"); }
+        _settings.StartWithWindows = !StartupRegistration.IsEnabled;
+        StartupRegistration.Apply(_settings.StartWithWindows);
         Refresh();
+        SettingsChanged?.Invoke(); // salva a escolha
     }
 
     private static void OpenLogs()
